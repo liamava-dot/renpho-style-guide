@@ -61,10 +61,10 @@ body.sidebar-collapsed{--nav-width:64px}
 .breadcrumb{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted-foreground);white-space:nowrap}
 .breadcrumb span{color:#b6bdc9}
 .breadcrumb strong{font-weight:500;color:var(--foreground)}
-.header-actions{--header-control-height:36px;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
-.search-wrap{position:relative;width:288px;min-width:0}
-.export-pdf{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:var(--header-control-height);padding:0 12px;border:0;border-radius:var(--radius-md);background:var(--primary);color:var(--primary-foreground);font-size:13px;font-weight:600;white-space:nowrap}
-.export-pdf:hover{background:color-mix(in srgb,var(--primary) 86%,#14112e)}
+.header-actions{--header-control-height:34px;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.search-wrap{position:relative;width:224px;min-width:0}
+.export-pdf{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:var(--header-control-height);padding:0 12px;border:0;border-radius:var(--radius-md);background:transparent;color:#344054;font-size:14px;font-weight:500;white-space:nowrap}
+.export-pdf:hover,.export-pdf:focus-visible{background:var(--accent);color:var(--primary)}
 .export-pdf:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .print-only{display:none}
 .search-wrap input{height:var(--header-control-height);width:100%;padding:4px 95px 4px 32px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--muted);font-size:14px;outline:0}
@@ -295,11 +295,11 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
 >
   <path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" />
-</svg></span><input type="text" id="searchBox" placeholder="Search the guide…" aria-label="Search the guide"><span class="match-info" id="matchInfo"></span></div><button type="button" class="export-pdf" id="exportPdf" aria-label="Export to PDF">
+</svg></span><input type="text" id="searchBox" placeholder="Search" aria-label="Search the guide"><span class="match-info" id="matchInfo"></span></div><button type="button" class="export-pdf" id="exportPdf">
   <svg class="lucide lucide-download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
     <path d="m7 10 5 5 5-5m-5 5V3"/>
-  </svg><span>Export to PDF</span>
+  </svg><span>Export PDF</span>
 </button></div></div></header>
 <main class="workspace">
  <h1 class="print-only print-title">RENPHO Style Guide (2026)</h1>
