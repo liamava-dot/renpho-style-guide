@@ -38,3 +38,5 @@ No build step required. Just a single `index.html` file.
 
 Edit `index.html` directly to add or update rules. Each section uses `data-categories="tabname"` to control which tab it appears under.
 
+After editing the guide, run `node .github/scripts/generate-pdf.js` with Chrome and Arial installed, then commit `renpho-style-guide.pdf` with the HTML. This refreshes both the downloadable PDF and its heading bookmarks. Set `CHROME_PATH` if Chrome is installed in a nonstandard location.
+

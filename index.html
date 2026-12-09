@@ -63,8 +63,8 @@ body.sidebar-collapsed{--nav-width:64px}
 .breadcrumb strong{font-weight:500;color:var(--foreground)}
 .header-actions{--header-control-height:34px;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
 .search-wrap{position:relative;width:224px;min-width:0}
-.export-pdf{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:var(--header-control-height);padding:0 12px;border:0;border-radius:var(--radius-md);background:transparent;color:#344054;font-size:14px;font-weight:500;white-space:nowrap}
-.export-pdf:hover,.export-pdf:focus-visible{background:var(--accent);color:var(--primary)}
+.export-pdf{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:var(--header-control-height);padding:0 12px;border:0;border-radius:var(--radius-md);background:transparent;color:#344054;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none}
+.export-pdf:hover,.export-pdf:focus-visible{background:var(--accent);color:var(--primary);text-decoration:none}
 .export-pdf:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .print-only{display:none}
 .search-wrap input{height:var(--header-control-height);width:100%;padding:4px 95px 4px 32px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--muted);font-size:14px;outline:0}
@@ -144,13 +144,38 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
 }
 @media screen and (max-width:1000px) and (max-height:500px){body,body.sidebar-collapsed{--mobile-brand-height:40px;--mobile-nav-height:48px;--mobile-search-height:48px}.workspace{padding-top:12px}.page-intro{margin-bottom:16px}}
 @media(prefers-reduced-motion:no-preference){.tab,.sidebar-toggle,.export-pdf,a,input{transition:color 120ms,background-color 120ms,border-color 120ms}}
-@page{margin:15mm}
+@page{
+  margin:15mm;
+  @top-left{
+    content:var(--print-date);
+    color:#344054;
+    font:10pt Arial,sans-serif;
+  }
+  @top-center{content:""}
+  @top-right{
+    content:"RENPHO Style Guide (2026)";
+    color:#344054;
+    font:10pt Arial,sans-serif;
+    text-align:right;
+  }
+  @bottom-left{
+    content:var(--print-url);
+    color:#344054;
+    font:10pt Arial,sans-serif;
+  }
+  @bottom-right{
+    content:counter(page) "/" counter(pages);
+    color:#344054;
+    font:10pt Arial,sans-serif;
+    text-align:right;
+  }
+}
 @media print{
   body{background:#fff;font-size:10pt}
   .sidebar,.sticky-header,.page-intro,.toc,.section-chevron,.section-toggle::before{display:none}
   .workspace{margin:0;padding:0;max-width:none}
   .reading-layout,.print-only,.collapsed .section-body{display:block}
-  .print-title{font-size:21pt;margin-bottom:12pt}
+  .print-title{font-size:21pt;font-weight:700;margin-bottom:12pt}
   .print-category{font-size:16pt;margin:12pt 0 6pt}
   .section{display:block!important;padding:0;border:0;margin-bottom:14pt}
   .section h2{margin-bottom:5pt}
@@ -295,14 +320,14 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
 >
   <path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" />
-</svg></span><input type="text" id="searchBox" placeholder="Search" aria-label="Search the guide"><span class="match-info" id="matchInfo"></span></div><button type="button" class="export-pdf" id="exportPdf">
+</svg></span><input type="text" id="searchBox" placeholder="Search" aria-label="Search the guide"><span class="match-info" id="matchInfo"></span></div><a class="export-pdf" href="renpho-style-guide.pdf" download="RENPHO Style Guide (2026).pdf">
   <svg class="lucide lucide-download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
     <path d="m7 10 5 5 5-5m-5 5V3"/>
   </svg><span>Export PDF</span>
-</button></div></div></header>
+</a></div></div></header>
 <main class="workspace">
- <h1 class="print-only print-title">RENPHO Style Guide (2026)</h1>
+ <div class="print-only print-title">RENPHO Style Guide (2026)</div>
  <div class="page-intro"><h1 id="page-title">General</h1><p id="page-subtitle">The essentials for clear, consistent RENPHO copy.</p></div>
  <div class="reading-layout"><div id="content">
 
@@ -1407,13 +1432,19 @@ const titles={general:['General','The essentials for clear, consistent RENPHO co
 Object.entries(titles).forEach(([category,[label]]) => {
   const firstSection = document.querySelector(`.section[data-categories="${category}"]`);
   if (!firstSection) return;
-  const heading = document.createElement('h2');
+  const heading = document.createElement('h1');
   heading.className = 'print-only print-category';
   heading.textContent = label;
   firstSection.before(heading);
 });
 
-document.getElementById('exportPdf').addEventListener('click', () => window.print());
+window.addEventListener('beforeprint', () => {
+  const date = new Date().toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'});
+  const pageStyle = document.documentElement.style;
+  pageStyle.setProperty('--print-date',JSON.stringify(date));
+  const guideUrl = document.querySelector('meta[property="og:url"]').content;
+  pageStyle.setProperty('--print-url',JSON.stringify(guideUrl));
+});
 
 function updateOverview(cat){
  const info=titles[cat];document.getElementById('page-title').textContent=info[0];document.getElementById('page-subtitle').textContent=info[1];document.getElementById('crumb').textContent=info[0];
@@ -1484,4 +1515,3 @@ updateOverview('general');
 </script>
 </body>
 </html>
-
