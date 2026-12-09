@@ -61,10 +61,16 @@ body.sidebar-collapsed{--nav-width:64px}
 .breadcrumb{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted-foreground);white-space:nowrap}
 .breadcrumb span{color:#b6bdc9}
 .breadcrumb strong{font-weight:500;color:var(--foreground)}
-.search-wrap{position:relative;width:288px;flex-shrink:0}
-.search-wrap input{height:var(--control-height);width:100%;padding:4px 95px 4px 32px;border:1px solid var(--input);border-radius:var(--radius-md);background:var(--card);font-size:14px;outline:0}
+.header-actions{--header-control-height:34px;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.search-wrap{position:relative;width:224px;min-width:0}
+.export-pdf{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:var(--header-control-height);padding:0 12px;border:0;border-radius:var(--radius-md);background:transparent;color:#344054;font-size:14px;font-weight:500;white-space:nowrap}
+.export-pdf:hover,.export-pdf:focus-visible{background:var(--accent);color:var(--primary)}
+.export-pdf:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.print-only{display:none}
+.search-wrap input{height:var(--header-control-height);width:100%;padding:4px 95px 4px 32px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--muted);font-size:14px;outline:0}
+.search-wrap:has(.match-info:empty) input{padding-right:12px}
 .search-wrap input::placeholder{color:var(--muted-foreground)}
-.search-wrap input:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 25%,transparent)}
+.search-wrap input:focus-visible{background:var(--card);border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 25%,transparent)}
 .search-icon{position:absolute;left:10px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;color:var(--muted-foreground)}
 .match-info{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--muted-foreground);pointer-events:none}
 .workspace{margin-left:var(--nav-width);padding:28px 32px 60px;max-width:1720px}
@@ -110,8 +116,8 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
 .toc a{display:block;padding:8px 0 8px 14px;border-left:2px solid var(--border);font-size:12px;line-height:1.6;color:var(--muted-foreground);text-decoration:none}
 .toc a.active{border-left-color:var(--primary);color:var(--primary);font-weight:500}
 .toc a:hover{color:var(--primary)}
-@media(min-width:1200px){.reading-layout{grid-template-columns:minmax(0,1fr) 168px;gap:24px}.toc{display:block}}
-@media(max-width:700px),(max-width:1000px) and (max-height:500px){
+@media screen and (min-width:1200px){.reading-layout{grid-template-columns:minmax(0,1fr) 168px;gap:24px}.toc{display:block}}
+@media screen and (max-width:700px),screen and (max-width:1000px) and (max-height:500px){
   html{height:100%;overflow:hidden}
   body,body.sidebar-collapsed{--nav-width:0px;--mobile-brand-height:48px;--mobile-nav-height:52px;--mobile-search-height:52px;--mobile-safe-top:env(safe-area-inset-top,0px);--mobile-top-height:calc(var(--mobile-brand-height) + var(--mobile-nav-height) + var(--mobile-search-height) + var(--mobile-safe-top));height:100vh;height:100dvh;overflow:hidden;padding-top:var(--mobile-top-height)}
   .sidebar,.sidebar-collapsed .sidebar{inset:0 0 auto;width:100%;height:calc(var(--mobile-brand-height) + var(--mobile-nav-height) + var(--mobile-safe-top));padding:var(--mobile-safe-top) 0 0;border-right:0;border-bottom:1px solid var(--border)}
@@ -127,7 +133,8 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
   .sidebar .tab.active{background:transparent}
   .tab.active::before{top:auto;bottom:2px;left:12px;right:12px;width:auto;height:2px;border-radius:2px}
   .sticky-header{position:fixed;top:calc(var(--mobile-brand-height) + var(--mobile-nav-height) + var(--mobile-safe-top));left:0;right:0;height:var(--mobile-search-height);margin-left:0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
-  .breadcrumb{display:none}.search-wrap{width:100%;min-width:0}.search-wrap input{height:44px;font-size:16px}
+  .breadcrumb{display:none}.header-actions{--header-control-height:44px;width:100%;gap:8px}.search-wrap{flex:1;width:auto}.search-wrap input{font-size:16px}
+  .export-pdf{display:none}
   .workspace{height:calc(100vh - var(--mobile-top-height));height:calc(100dvh - var(--mobile-top-height));margin-left:0;padding:20px max(12px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin}
   .section{padding:16px;scroll-margin-top:16px}
   .section-toggle{min-height:44px}
@@ -135,8 +142,29 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
   th,td{font-size:13px;padding:8px;overflow-wrap:break-word}
   .page-intro{margin-bottom:20px;padding-bottom:16px}.page-intro h1{font-size:24px}
 }
-@media(max-width:1000px) and (max-height:500px){body,body.sidebar-collapsed{--mobile-brand-height:40px;--mobile-nav-height:48px;--mobile-search-height:48px}.workspace{padding-top:12px}.page-intro{margin-bottom:16px}}
-@media(prefers-reduced-motion:no-preference){.tab,.sidebar-toggle,a,input{transition:color 120ms,background-color 120ms,border-color 120ms}}
+@media screen and (max-width:1000px) and (max-height:500px){body,body.sidebar-collapsed{--mobile-brand-height:40px;--mobile-nav-height:48px;--mobile-search-height:48px}.workspace{padding-top:12px}.page-intro{margin-bottom:16px}}
+@media(prefers-reduced-motion:no-preference){.tab,.sidebar-toggle,.export-pdf,a,input{transition:color 120ms,background-color 120ms,border-color 120ms}}
+@page{margin:15mm}
+@media print{
+  body{background:#fff;font-size:10pt}
+  .sidebar,.sticky-header,.page-intro,.toc,.section-chevron,.section-toggle::before{display:none}
+  .workspace{margin:0;padding:0;max-width:none}
+  .reading-layout,.print-only,.collapsed .section-body{display:block}
+  .print-title{font-size:21pt;margin-bottom:12pt}
+  .print-category{font-size:16pt;margin:12pt 0 6pt}
+  .section{display:block!important;padding:0;border:0;margin-bottom:14pt}
+  .section h2{margin-bottom:5pt}
+  .section h3{margin:8pt 0 4pt}
+  .print-title,.print-category,.section h2,.section h3{break-after:avoid}
+  .table-scroll{max-width:none;overflow:visible}
+  table{font-size:9pt}
+  th,td{padding:4pt;overflow-wrap:anywhere}
+  th{height:auto}
+  tr,.rule,.callout-warn{break-inside:avoid}
+  .rule,.template-block{font-size:10pt}
+  p,li{orphans:2;widows:2}
+  mark{background:transparent;padding:0;outline:0!important}
+}
 </style>
 </head>
 <body>
@@ -254,7 +282,7 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
   <rect width="7" height="7" x="3" y="14" rx="1" />
 </svg><span>Products</span></button></nav>
 </aside>
-<header class="sticky-header"><div class="header-row"><div class="breadcrumb">Style Guide <span>/</span> <strong id="crumb">General</strong></div><div class="search-wrap"><span class="search-icon"><svg class="lucide lucide-search" aria-hidden="true" focusable="false"
+<header class="sticky-header"><div class="header-row"><div class="breadcrumb">Style Guide <span>/</span> <strong id="crumb">General</strong></div><div class="header-actions"><div class="search-wrap"><span class="search-icon"><svg class="lucide lucide-search" aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
   height="24"
@@ -267,8 +295,14 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
 >
   <path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" />
-</svg></span><input type="text" id="searchBox" placeholder="Search the guide…" aria-label="Search the guide"><span class="match-info" id="matchInfo"></span></div></div></header>
+</svg></span><input type="text" id="searchBox" placeholder="Search" aria-label="Search the guide"><span class="match-info" id="matchInfo"></span></div><button type="button" class="export-pdf" id="exportPdf">
+  <svg class="lucide lucide-download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <path d="m7 10 5 5 5-5m-5 5V3"/>
+  </svg><span>Export PDF</span>
+</button></div></div></header>
 <main class="workspace">
+ <h1 class="print-only print-title">RENPHO Style Guide (2026)</h1>
  <div class="page-intro"><h1 id="page-title">General</h1><p id="page-subtitle">The essentials for clear, consistent RENPHO copy.</p></div>
  <div class="reading-layout"><div id="content">
 
@@ -1370,6 +1404,17 @@ searchBox.addEventListener('input', function() {
 });
 
 const titles={general:['General','The essentials for clear, consistent RENPHO copy.'],packaging:['Packaging','Structure, language and details for every box.'],amazon:['Amazon','Channel-specific guidance for Amazon content.'],compliance:['Compliance','Claims, terminology and regional requirements.'],templates:['Templates','Reusable copy for consistent communication.'],products:['Products','Category-specific terminology and product details.']};
+Object.entries(titles).forEach(([category,[label]]) => {
+  const firstSection = document.querySelector(`.section[data-categories="${category}"]`);
+  if (!firstSection) return;
+  const heading = document.createElement('h2');
+  heading.className = 'print-only print-category';
+  heading.textContent = label;
+  firstSection.before(heading);
+});
+
+document.getElementById('exportPdf').addEventListener('click', () => window.print());
+
 function updateOverview(cat){
  const info=titles[cat];document.getElementById('page-title').textContent=info[0];document.getElementById('page-subtitle').textContent=info[1];document.getElementById('crumb').textContent=info[0];
  const list=[...sections].filter(s=>s.dataset.categories===cat && s.style.display!=='none');
