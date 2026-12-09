@@ -134,7 +134,21 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
 }
 @media screen and (max-width:1000px) and (max-height:500px){body,body.sidebar-collapsed{--mobile-brand-height:40px;--mobile-nav-height:48px;--mobile-search-height:48px}.workspace{padding-top:12px}.page-intro{margin-bottom:16px}}
 @media(prefers-reduced-motion:no-preference){.tab,.sidebar-toggle,.export-pdf,a,input{transition:color 120ms,background-color 120ms,border-color 120ms}}
-@page{margin:15mm}
+@page{
+  margin:15mm;
+  @top-left{
+    content:var(--print-date);
+    color:#344054;
+    font:10pt Arial,sans-serif;
+  }
+  @top-center{content:""}
+  @top-right{
+    content:"RENPHO Style Guide (2026)";
+    color:#344054;
+    font:10pt Arial,sans-serif;
+    text-align:right;
+  }
+}
 @media print{
   body{background:#fff;font-size:10pt}
   .sidebar,.sticky-header,.page-intro,.toc,.section-chevron,.section-toggle::before{display:none}
