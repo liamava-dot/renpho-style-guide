@@ -175,7 +175,17 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
   .sidebar,.sticky-header,.page-intro,.toc,.section-chevron,.section-toggle::before{display:none}
   .workspace{margin:0;padding:0;max-width:none}
   .reading-layout,.print-only,.collapsed .section-body{display:block}
-  .print-title{font-size:21pt;margin-bottom:12pt}
+  .print-cover{break-after:page}
+  .print-title{font-size:24pt;line-height:1.2;margin-bottom:14pt}
+  .print-contents h2{font-size:14pt;margin-bottom:7pt}
+  .print-contents ul{list-style:none;margin:0;padding:0}
+  .print-contents > ul{columns:3;column-gap:15pt;column-rule:1px solid var(--border)}
+  .print-contents > ul > li{break-inside:avoid;margin:0 0 8pt}
+  .print-contents li{margin:0}
+  .print-contents li > ul{padding-left:6pt}
+  .print-contents a{display:block;font-size:10pt;line-height:1.25;text-decoration:underline;overflow-wrap:anywhere}
+  .print-contents > ul > li > a{font-size:11pt;font-weight:700;margin-bottom:2pt}
+  .print-contents > ul > li > ul > li > a{font-weight:600}
   .print-category{font-size:16pt;margin:12pt 0 6pt}
   .section{display:block!important;padding:0;border:0;margin-bottom:14pt}
   .section h2{margin-bottom:5pt}
@@ -327,7 +337,13 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
   </svg><span>Export PDF</span>
 </button></div></div></header>
 <main class="workspace">
- <h1 class="print-only print-title">RENPHO Style Guide (2026)</h1>
+ <div class="print-only print-cover">
+  <h1 class="print-title">RENPHO Style Guide (2026)</h1>
+  <nav class="print-contents" aria-labelledby="print-contents-title">
+   <h2 id="print-contents-title">Contents</h2>
+   <ul id="print-contents-links"></ul>
+  </nav>
+ </div>
  <div class="page-intro"><h1 id="page-title">General</h1><p id="page-subtitle">The essentials for clear, consistent RENPHO copy.</p></div>
  <div class="reading-layout"><div id="content">
 
@@ -1296,7 +1312,6 @@ const sections = document.querySelectorAll('.section');
 const searchBox = document.getElementById('searchBox');
 const matchInfoEl = document.getElementById('matchInfo');
 const originalHTML = new Map();
-document.querySelectorAll('.section-body').forEach(b => originalHTML.set(b, b.innerHTML));
 sections.forEach((section,index)=>{
   const body=section.querySelector('.section-body');
   const button=section.querySelector('.section-toggle');
@@ -1429,14 +1444,46 @@ searchBox.addEventListener('input', function() {
 });
 
 const titles={general:['General','The essentials for clear, consistent RENPHO copy.'],packaging:['Packaging','Structure, language and details for every box.'],amazon:['Amazon','Channel-specific guidance for Amazon content.'],compliance:['Compliance','Claims, terminology and regional requirements.'],templates:['Templates','Reusable copy for consistent communication.'],products:['Products','Category-specific terminology and product details.']};
+const printContents = document.getElementById('print-contents-links');
+
+function addPrintContentsLink(list, heading) {
+  const item = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = '#' + heading.id;
+  link.textContent = heading.textContent.replace(/\s+/g,' ').trim();
+  item.append(link);
+  list.append(item);
+  return item;
+}
+
 Object.entries(titles).forEach(([category,[label]]) => {
-  const firstSection = document.querySelector(`.section[data-categories="${category}"]`);
-  if (!firstSection) return;
+  const categorySections = [...sections].filter(section => section.dataset.categories === category);
+  if (!categorySections.length) return;
+
   const heading = document.createElement('h2');
   heading.className = 'print-only print-category';
+  heading.id = 'print-category-' + category;
   heading.textContent = label;
-  firstSection.before(heading);
+  categorySections[0].before(heading);
+
+  const categoryItem = addPrintContentsLink(printContents,heading);
+  const parents = [{ level:1, item:categoryItem }];
+  const headings = categorySections.flatMap(section => [...section.querySelectorAll('h2,h3,h4,h5,h6')]);
+  headings.forEach((sectionHeading,index) => {
+    sectionHeading.id ||= `print-${category}-heading-${index+1}`;
+    const level = Number(sectionHeading.tagName.slice(1));
+    while (parents.at(-1).level >= level) parents.pop();
+    const parent = parents.at(-1);
+    if (!parent.list) {
+      parent.list = document.createElement('ul');
+      parent.item.append(parent.list);
+    }
+    const item = addPrintContentsLink(parent.list,sectionHeading);
+    parents.push({ level, item });
+  });
 });
+
+document.querySelectorAll('.section-body').forEach(body => originalHTML.set(body,body.innerHTML));
 
 window.addEventListener('beforeprint', () => {
   const date = new Date().toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'});
