@@ -158,6 +158,17 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
     font:10pt Arial,sans-serif;
     text-align:right;
   }
+  @bottom-left{
+    content:var(--print-url);
+    color:#344054;
+    font:10pt Arial,sans-serif;
+  }
+  @bottom-right{
+    content:counter(page) "/" counter(pages);
+    color:#344054;
+    font:10pt Arial,sans-serif;
+    text-align:right;
+  }
 }
 @media print{
   body{background:#fff;font-size:10pt}
@@ -1429,7 +1440,9 @@ Object.entries(titles).forEach(([category,[label]]) => {
 
 window.addEventListener('beforeprint', () => {
   const date = new Date().toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'});
-  document.documentElement.style.setProperty('--print-date',JSON.stringify(date));
+  const pageStyle = document.documentElement.style;
+  pageStyle.setProperty('--print-date',JSON.stringify(date));
+  pageStyle.setProperty('--print-url',JSON.stringify(window.location.href));
 });
 
 document.getElementById('exportPdf').addEventListener('click', () => window.print());
