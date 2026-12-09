@@ -148,6 +148,17 @@ mark{background:#FEF08A;color:inherit;padding:1px 2px;border-radius:2px}
     font:10pt Arial,sans-serif;
     text-align:right;
   }
+  @bottom-left{
+    content:var(--print-url);
+    color:#344054;
+    font:10pt Arial,sans-serif;
+  }
+  @bottom-right{
+    content:counter(page) "/" counter(pages);
+    color:#344054;
+    font:10pt Arial,sans-serif;
+    text-align:right;
+  }
 }
 @media print{
   body{background:#fff;font-size:10pt}
