@@ -84,7 +84,7 @@ ul{padding-left:18px;margin:6px 0}li{margin:4px 0}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:1.6;margin:8px 0}
 .table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .table-scroll:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
-th,td{padding:8px;border:1px solid var(--border);text-align:left;vertical-align:top}
+th,td{padding:8px;border:1px solid var(--border);text-align:left;vertical-align:middle}
 th{height:40px;background:var(--muted);font-size:12px;font-weight:600;color:var(--sidebar-foreground)}
 td{font-weight:400;color:var(--foreground)}
 tr:hover td{background:var(--muted)}
@@ -197,7 +197,7 @@ body { padding-top: 0; }
 </div>
 <div id="content">
 <div class="section" data-categories="general" id="guide-section-1">
-  <h2 class="section-header" style="cursor:default">Quick Reference: Spacing Rules<svg class="lucide lucide-chevron-down section-chevron" aria-hidden="true" focusable="false"
+  <h2 class="section-header" style="cursor:default">Spacing Rules for Specifications<svg class="lucide lucide-chevron-down section-chevron" aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
   height="24"
@@ -211,18 +211,32 @@ body { padding-top: 0; }
   <path d="m6 9 6 6 6-6" />
 </svg></h2>
   <div class="section-body">
-    <div class="table-scroll" role="region" aria-label="Quick Reference: Spacing Rules table" tabindex="0" style="--table-min-width:320px"><table>
-      <tr><th>Unit</th><th>Space?</th><th>Example</th></tr>
-      <tr><td>Time (min, hrs, h, secs, s)</td><td>Yes</td><td>20 min; 2 h</td></tr>
-      <tr><td>Dimensions (cm, in, mm, nm)</td><td>Yes</td><td>10 cm; 2 in; 850 nm</td></tr>
-      <tr><td>Weight (lbs, kg)</td><td>Yes</td><td>5 lbs; 2.4 kg</td></tr>
-      <tr><td>RPM</td><td>Yes</td><td>3200 RPM</td></tr>
-      <tr><td>Volume (ml, L)</td><td>Yes</td><td>50 ml; 1.5 L</td></tr>
-      <tr><td>Quantity (×)</td><td>Yes</td><td>Eye Massager × 1</td></tr>
-      <tr><td>Battery (mAh, Wh)</td><td>No (within) / Yes (between)</td><td>2000mAh 14.8Wh</td></tr>
-      <tr><td>Electrical (V, A)</td><td>No (within) / Yes (between)</td><td>5V 1A; 12V 2A</td></tr>
-      <tr><td>Decibels (dB)</td><td>No</td><td>55dB</td></tr>
-      <tr><td>Temperature (&deg;F, &deg;C)</td><td>No</td><td>4&deg;F-131&deg;F</td></tr>
+    <div class="table-scroll" role="region" aria-label="Spacing Rules for Specifications table" tabindex="0" style="--table-min-width:320px"><table>
+      <colgroup><col style="width:32%"><col style="width:68%"></colgroup>
+      <thead><tr><th scope="col">Rule</th><th scope="col">Examples</th></tr></thead>
+      <tbody>
+        <tr><td style="text-align:left;vertical-align:middle"><strong>Most units:</strong> Add a space between the number and unit.</td><td style="vertical-align:top">
+          Dimensions: 5.8<span style="white-space:pre"> </span>&times;<span style="white-space:pre"> </span>4.2<span style="white-space:pre"> </span>&times;<span style="white-space:pre"> </span>1.8<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>in<span style="white-space:pre"> </span>/<span style="white-space:pre"> </span>148<span style="white-space:pre"> </span>&times;<span style="white-space:pre"> </span>106<span style="white-space:pre"> </span>&times;<span style="white-space:pre"> </span>46<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>mm <small style="color:var(--muted-foreground)">(spaces around &times; and the slash)</small><br>
+          Weight: 0.78<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>lb<span style="white-space:pre"> </span>/<span style="white-space:pre"> </span>356<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>g <small style="color:var(--muted-foreground)">(spaces around the slash)</small><br>
+          Auto-off timer: 15<span style="white-space:pre"> </span>/<span style="white-space:pre"> </span>30<span style="white-space:pre"> </span>/<span style="white-space:pre"> </span>60<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>min <small style="color:var(--muted-foreground)">(spaces around the slash)</small><br>
+          Charging time: &le;<span style="white-space:pre"> </span>2.5<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>h <small style="color:var(--muted-foreground)">(one space after &le;)</small><br>
+          Speed: 1800 to 3200<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>RPM<br>
+          Amplitude: 10<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>mm<br>
+          Wavelength: 850<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>nm<br>
+          Volume: 50<span style="white-space:pre;box-shadow:inset 0 -2px 0 var(--success-fg)"> </span>ml
+        </td></tr>
+        <tr><td style="text-align:left;vertical-align:middle"><strong>Exceptions:</strong> No space before electrical units, dB, &deg;F, or &deg;C.</td><td style="vertical-align:top">
+          Battery capacity: 1000mAh<span style="white-space:pre"> </span>3.7Wh <small style="color:var(--muted-foreground)">(one space between the two values)</small><br>
+          Battery voltage: DC<span style="white-space:pre"> </span>3.7V<br>
+          Input: 5V<span style="white-space:pre"> </span>&#x2393;<span style="white-space:pre"> </span>2A <small style="color:var(--muted-foreground)">(spaces around the DC symbol)</small><br>
+          Rated power: 24W<br>
+          Noise level: 55dB<br>
+          Temperature:<br>
+          102&deg;F-113&deg;F (39&deg;C-45&deg;C)<br>
+          4&deg;F-131&deg;F (-16&deg;C to 55&deg;C)<br>
+          <small style="color:var(--muted-foreground)">Note: Use a hyphen for positive temperature ranges. Use &ldquo;to&rdquo; if either temperature is below zero.</small>
+        </td></tr>
+      </tbody>
     </table></div>
   </div>
 </div>
@@ -258,7 +272,7 @@ body { padding-top: 0; }
       <tr><td>En dash (&ndash;)</td><td>Date ranges. No spaces around the mark.</td><td>Jan 6&ndash;Jan 7; 1/6&ndash;1/7</td></tr>
       <tr><td>Em dash (&mdash;)</td><td>Pause or emphasis. One space on each side.</td><td>Enjoy it &mdash; and share your feedback.</td></tr>
     </table></div>
-    <p><strong>Exceptions:</strong> Use <em>to</em> in negative temperature ranges and all RPM ranges.</p>
+    <p><strong>Exception:</strong> Use <em>to</em> in all RPM ranges.</p>
     <h3>Inclusive Language</h3>
     <div class="table-scroll" role="region" aria-label="Inclusive Language table" tabindex="0" style="--table-min-width:500px"><table>
       <tr><th><span class="tag tag-do">Do</span></th><th><span class="tag tag-dont">Don't</span></th></tr>
@@ -325,7 +339,7 @@ body { padding-top: 0; }
     <div class="rule"><span class="tag tag-do">Do</span> 10 cm / 2 in / 10 mm (space between number and unit)</div>
     <div class="rule"><span class="tag tag-dont">Don't</span> 10cm / 2in</div>
     <h3>Weight</h3>
-    <div class="rule"><span class="tag tag-do">Do</span> 5 lbs / 2.4 kg; 100 lbs</div>
+    <div class="rule"><span class="tag tag-do">Do</span> 5 lb / 2.4 kg; 100 lb</div>
     <div class="rule"><span class="tag tag-dont">Don't</span> 5lb/2.4kg; 100lbs</div>
     <h3>Temperature</h3>
     <div class="table-scroll" role="region" aria-label="Temperature table" tabindex="0" style="--table-min-width:480px"><table>
